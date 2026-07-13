@@ -1,13 +1,60 @@
+import React, { useState } from "react";
+import "../../styles/App.css";
 
-import React from "react";
-import './../styles/App.css';
+function Login({ setIsLoggedIn }) {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
-const App = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setIsLoggedIn(true);
+  };
+
   return (
-    <div>
-        {/* Do not remove the main div */}
-    </div>
-  )
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label>Username: </label>
+        <input
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+      </div>
+
+      <br />
+
+      <div>
+        <label>Password: </label>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </div>
+
+      <br />
+
+      <button type="submit">Login</button>
+    </form>
+  );
 }
 
-export default App
+const App = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  return (
+    <div>
+      {/* Do not remove the main div */}
+
+      <h1>Parent Component</h1>
+
+      {isLoggedIn ? (
+        <h2>You are logged in!</h2>
+      ) : (
+        <Login setIsLoggedIn={setIsLoggedIn} />
+      )}
+    </div>
+  );
+};
+
+export default App;
