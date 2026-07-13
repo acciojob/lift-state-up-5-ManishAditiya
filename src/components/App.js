@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../../styles/App.css";
 
-function Login({ setIsLoggedIn }) {
+function Login({ isLoggedIn, setIsLoggedIn }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -9,6 +9,10 @@ function Login({ setIsLoggedIn }) {
     e.preventDefault();
     setIsLoggedIn(true);
   };
+
+  if (isLoggedIn) {
+    return <p>You are logged in!</p>;
+  }
 
   return (
     <form onSubmit={handleSubmit}>
@@ -48,11 +52,10 @@ const App = () => {
 
       <h1>Parent Component</h1>
 
-      {isLoggedIn ? (
-        <h2>You are logged in!</h2>
-      ) : (
-        <Login setIsLoggedIn={setIsLoggedIn} />
-      )}
+      <Login
+        isLoggedIn={isLoggedIn}
+        setIsLoggedIn={setIsLoggedIn}
+      />
     </div>
   );
 };
